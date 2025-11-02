@@ -1,0 +1,432 @@
+/* ============================================
+   GLOBAL STYLES & RESET
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   HEADER STYLES
+   ============================================ */
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* ============================================
+   PERIODIC TABLE CONTAINER
+   ============================================ */
+
+.table-wrapper {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    overflow-x: auto;
+    margin-bottom: 30px;
+}
+
+.periodic-table {
+    display: grid;
+    gap: 4px;
+    grid-template-columns: repeat(18, minmax(60px, 1fr));
+    margin: 0 auto;
+    padding: 10px;
+}
+
+/* ============================================
+   ELEMENT CELL STYLES
+   ============================================ */
+
+.element {
+    aspect-ratio: 1;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover effect - enlarges and shows shadow */
+.element:hover {
+    transform: scale(1.15);
+    z-index: 100;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    border-color: #333;
+}
+
+/* Element content styling */
+.element-number {
+    font-size: 0.7rem;
+    font-weight: bold;
+    color: #666;
+}
+
+.element-symbol {
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 4px 0;
+    color: #222;
+}
+
+.element-name {
+    font-size: 0.65rem;
+    text-align: center;
+    color: #555;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ============================================
+   DETAILS TOOLTIP (shown on hover)
+   ============================================ */
+
+.element-details {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 10px;
+    background: #1a1a1a;
+    color: white;
+    padding: 15px;
+    border-radius: 10px;
+    min-width: 200px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 200;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.element:hover .element-details {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.detail-row {
+    margin: 8px 0;
+    font-size: 0.9rem;
+}
+
+.detail-label {
+    font-weight: bold;
+    color: #4CAF50;
+    margin-right: 8px;
+}
+
+/* Arrow pointing up to element */
+.element-details::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+    border-bottom-color: #1a1a1a;
+}
+
+/* ============================================
+   COLOR CODING BY ELEMENT CATEGORY
+   ============================================ */
+
+/* Alkali Metals - Red */
+.alkali-metal {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+    color: white;
+}
+
+.alkali-metal .element-number,
+.alkali-metal .element-symbol,
+.alkali-metal .element-name {
+    color: white;
+}
+
+/* Alkaline Earth Metals - Orange */
+.alkaline-earth {
+    background: linear-gradient(135deg, #ffa726, #ff9800);
+    color: white;
+}
+
+.alkaline-earth .element-number,
+.alkaline-earth .element-symbol,
+.alkaline-earth .element-name {
+    color: white;
+}
+
+/* Transition Metals - Yellow */
+.transition-metal {
+    background: linear-gradient(135deg, #ffeb3b, #ffc107);
+    color: #333;
+}
+
+/* Post-Transition Metals - Light Blue */
+.post-transition {
+    background: linear-gradient(135deg, #81d4fa, #4fc3f7);
+    color: #222;
+}
+
+/* Metalloids - Green */
+.metalloid {
+    background: linear-gradient(135deg, #a5d6a7, #66bb6a);
+    color: #222;
+}
+
+/* Nonmetals - Teal */
+.nonmetal {
+    background: linear-gradient(135deg, #80deea, #26c6da);
+    color: #222;
+}
+
+/* Noble Gases - Purple */
+.noble-gas {
+    background: linear-gradient(135deg, #ce93d8, #ba68c8);
+    color: white;
+}
+
+.noble-gas .element-number,
+.noble-gas .element-symbol,
+.noble-gas .element-name {
+    color: white;
+}
+
+/* Lanthanides - Pink */
+.lanthanide {
+    background: linear-gradient(135deg, #f48fb1, #f06292);
+    color: #222;
+}
+
+/* Actinides - Dark Pink */
+.actinide {
+    background: linear-gradient(135deg, #ec407a, #e91e63);
+    color: white;
+}
+
+.actinide .element-number,
+.actinide .element-symbol,
+.actinide .element-name {
+    color: white;
+}
+
+/* Unknown Properties - Gray */
+.unknown {
+    background: linear-gradient(135deg, #b0bec5, #90a4ae);
+    color: #222;
+}
+
+/* Empty cells for proper spacing */
+.element-empty {
+    visibility: hidden;
+}
+
+/* ============================================
+   LEGEND STYLES
+   ============================================ */
+
+.legend {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.legend h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.legend-color {
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    border: 2px solid #ddd;
+}
+
+/* Legend color matches element categories */
+.legend-color.alkali-metal {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+}
+
+.legend-color.alkaline-earth {
+    background: linear-gradient(135deg, #ffa726, #ff9800);
+}
+
+.legend-color.transition-metal {
+    background: linear-gradient(135deg, #ffeb3b, #ffc107);
+}
+
+.legend-color.post-transition {
+    background: linear-gradient(135deg, #81d4fa, #4fc3f7);
+}
+
+.legend-color.metalloid {
+    background: linear-gradient(135deg, #a5d6a7, #66bb6a);
+}
+
+.legend-color.nonmetal {
+    background: linear-gradient(135deg, #80deea, #26c6da);
+}
+
+.legend-color.noble-gas {
+    background: linear-gradient(135deg, #ce93d8, #ba68c8);
+}
+
+.legend-color.lanthanide {
+    background: linear-gradient(135deg, #f48fb1, #f06292);
+}
+
+.legend-color.actinide {
+    background: linear-gradient(135deg, #ec407a, #e91e63);
+}
+
+.legend-color.unknown {
+    background: linear-gradient(135deg, #b0bec5, #90a4ae);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Tablet adjustments */
+@media (max-width: 1200px) {
+    .periodic-table {
+        grid-template-columns: repeat(18, minmax(50px, 1fr));
+        gap: 3px;
+    }
+    
+    .element-symbol {
+        font-size: 1rem;
+    }
+    
+    .element-name {
+        font-size: 0.6rem;
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .periodic-table {
+        grid-template-columns: repeat(18, minmax(35px, 1fr));
+        gap: 2px;
+        padding: 5px;
+    }
+    
+    .element {
+        padding: 4px;
+    }
+    
+    .element-number {
+        font-size: 0.6rem;
+    }
+    
+    .element-symbol {
+        font-size: 0.8rem;
+    }
+    
+    .element-name {
+        font-size: 0.5rem;
+    }
+    
+    .element-details {
+        min-width: 180px;
+        padding: 12px;
+        font-size: 0.85rem;
+    }
+    
+    .legend-items {
+        gap: 15px;
+    }
+    
+    .legend-color {
+        width: 25px;
+        height: 25px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .table-wrapper {
+        padding: 10px;
+    }
+    
+    .periodic-table {
+        grid-template-columns: repeat(18, minmax(28px, 1fr));
+    }
+    
+    .element-details {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 90%;
+        max-width: 250px;
+    }
+    
+    .element-details::before {
+        display: none;
+    }
+}
+
